@@ -1,0 +1,17 @@
+---
+layout: base.njk
+key: contact
+permalink: contact.html
+title: Contact and locations
+intro: Appointments and enquiries are managed by Brightwell Health.
+---
+<section class="band"><div class="wrap">
+ <div class="locs">
+  {% for l in site.consulting %}<div class="lc"><div class="k">Consulting rooms</div><h3>{{ l.town }}</h3><p>{{ l.venue }}<br>{{ l.street }}<br>{{ l.suburb }}</p><a class="maplink" href="{{ l | mapsUrl }}">Open in Google Maps</a></div>{% endfor %}
+ </div>
+ <div class="hosp">
+  <div class="lc"><div class="k">Operating at</div><ul>{% for h in site.operating %}<li>{{ h }}</li>{% endfor %}</ul></div>
+  <div class="lc"><div class="k">Public appointments</div><ul>{% for h in site.public %}<li>{{ h }}</li>{% endfor %}</ul></div>
+ </div>
+</div></section>
+{% include "referband.njk" %}

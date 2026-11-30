@@ -1,0 +1,32 @@
+{
+  "items": [
+    {
+      "title": "Gallbladder surgery",
+      "summary": "Laparoscopic (keyhole) removal of the gallbladder for gallstones and related conditions."
+    },
+    {
+      "title": "Hernia surgery",
+      "summary": "Repair of inguinal, umbilical, incisional and hiatus hernias."
+    },
+    {
+      "title": "Anti-reflux surgery",
+      "summary": "Surgical options, such as fundoplication, for reflux that is not controlled with medication."
+    },
+    {
+      "title": "Achalasia surgery",
+      "summary": "Surgical treatment for achalasia, a swallowing disorder of the oesophagus."
+    },
+    {
+      "title": "Gastric ulcer surgery",
+      "summary": "Surgical management of complicated stomach and duodenal ulcers."
+    },
+    {
+      "title": "Gastrointestinal surgery",
+      "summary": "Surgery of the oesophagus, stomach and small bowel, alongside general surgery."
+    },
+    {
+      "title": "Upper and lower endoscopy",
+      "summary": "Gastroscopy and colonoscopy to examine the upper and lower digestive tract."
+    }
+  ]
+}

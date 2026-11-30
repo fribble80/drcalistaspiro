@@ -1,0 +1,81 @@
+# Decap CMS configuration. Log in at https://YOUR-SITE/admin/
+backend:
+  name: github
+  repo: YOUR-GITHUB-USERNAME/drcalistaspiro   # <- set this to your repo
+  branch: main
+  base_url: https://api.netlify.com           # Netlify handles the GitHub OAuth login
+
+# For editing on your own computer: run `npx decap-server` alongside `npm start`
+local_backend: true
+
+media_folder: src/assets/uploads
+public_folder: assets/uploads
+site_url: https://www.drcalistaspiro.com.au
+logo_url: /assets/s-mark.svg
+
+collections:
+  - name: settings
+    label: Practice details
+    files:
+      - name: site
+        label: Contact details, locations & hospitals
+        file: src/_data/site.json
+        fields:
+          - { name: name, label: Name, widget: string }
+          - { name: role, label: Title, widget: string }
+          - { name: credentials, label: Post-nominals, widget: string }
+          - { name: phone, label: Phone, widget: string }
+          - { name: fax, label: Fax, widget: string }
+          - { name: email, label: Email, widget: string }
+          - { name: healthlink, label: Healthlink ID, widget: string }
+          - { name: memberships, label: Memberships (short line), widget: string }
+          - name: consulting
+            label: Consulting rooms
+            widget: list
+            fields:
+              - { name: town, label: Town, widget: string }
+              - { name: venue, label: Venue, widget: string }
+              - { name: street, label: Street, widget: string }
+              - { name: suburb, label: "Suburb, state & postcode", widget: string }
+          - { name: operating, label: Operating hospitals, widget: list, field: { name: hospital, label: Hospital, widget: string } }
+          - { name: public, label: Public appointments, widget: list, field: { name: hospital, label: Hospital, widget: string } }
+      - name: home
+        label: Homepage text
+        file: src/_data/home.json
+        fields:
+          - { name: headline, label: Headline, widget: string }
+          - { name: lede, label: Intro, widget: text }
+          - { name: note, label: Note under buttons, widget: string }
+          - { name: focusIntro, label: Clinical focus intro, widget: text }
+          - { name: aboutSummary, label: About summary paragraphs, widget: list, field: { name: paragraph, label: Paragraph, widget: text } }
+      - name: procedures
+        label: Procedures
+        file: src/_data/procedures.json
+        fields:
+          - name: items
+            label: Procedures
+            widget: list
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: summary, label: Short description, widget: text }
+      - name: fees
+        label: Fees
+        file: src/_data/fees.json
+        fields:
+          - { name: heading, label: Table heading, widget: string }
+          - name: rows
+            label: Fee rows
+            widget: list
+            fields:
+              - { name: label, label: Visit type, widget: string }
+              - { name: full, label: Full fee, widget: string }
+              - { name: oop, label: Approx. out of pocket, widget: string }
+          - { name: notes, label: Notes under table, widget: list, field: { name: note, label: Note, widget: text } }
+
+  - name: pages
+    label: Pages
+    files:
+      - { name: about, label: About, file: src/about.md, fields: &pagefields [ { name: title, label: Title, widget: string }, { name: intro, label: Intro line, widget: text }, { name: body, label: Body, widget: markdown } ] }
+      - { name: patients, label: For patients, file: src/patients.md, fields: *pagefields }
+      - { name: referrers, label: For referrers, file: src/referrers.md, fields: *pagefields }
+      - { name: privacy, label: Privacy, file: src/privacy.md, fields: *pagefields }

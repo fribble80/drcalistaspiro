@@ -1,0 +1,12 @@
+{
+  "heading": "General Surgeon",
+  "rows": [
+    { "label": "Initial visit", "full": "$300", "oop": "$213.85" },
+    { "label": "Follow up visit", "full": "$150", "oop": "$106.65" }
+  ],
+  "notes": [
+    "Out-of-pocket costs may vary depending on your Medicare, DVA or NDIS eligibility and current government subsidies.",
+    "These fees are estimates only. If you need a more detailed quote, please speak to our admin team or your treating doctor.",
+    "You may incur a consultation fee and a procedure fee at the same appointment, depending on your circumstances."
+  ]
+}

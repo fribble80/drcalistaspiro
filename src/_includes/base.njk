@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if title and key != "home" %}{{ title }} | {% endif %}{{ site.name }}, {{ site.role }}</title>
+<meta name="description" content="{{ description or home.lede }}">
+<link rel="icon" href="assets/s-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<header>
+ <div class="wrap hd">
+  <a class="brand" href="index.html" aria-label="{{ site.name }}, home">
+   <img src="assets/s-mark.svg" alt="" width="34" height="44">
+   <span><b>DR CALISTA SPIRO</b><small>UPPER GASTROINTESTINAL &amp; GENERAL SURGEON</small></span>
+  </a>
+  <nav id="nav" aria-label="Main">
+   <ul>{% for n in nav %}<li><a href="{{ n.url }}"{% if n.key == key %} aria-current="page"{% endif %}>{{ n.label }}</a></li>{% endfor %}</ul>
+  </nav>
+  <a class="btn fill" href="tel:{{ site.phone | replace(' ', '') }}">{{ site.phone }}</a>
+  <button class="menu" id="menu" aria-expanded="false" aria-controls="nav" aria-label="Open menu">☰</button>
+ </div>
+</header>
+<main>
+{% if key != "home" %}
+<section class="phead">
+ {% include "smark.njk" %}
+ <div class="wrap"><h1>{{ title }}</h1>{% if intro %}<p class="lede">{{ intro }}</p>{% endif %}</div>
+</section>
+{% endif %}
+{{ content | safe }}
+</main>
+<footer>
+ <div class="wrap">
+  <div class="ft">
+   <div><a class="brand" href="index.html"><img src="assets/s-mark.svg" alt="" width="34" height="44"><span><b>DR CALISTA SPIRO</b><small>UPPER GASTROINTESTINAL &amp; GENERAL SURGEON</small></span></a></div>
+   <div><h4>Contact</h4><ul><li>P {{ site.phone }}</li><li>F {{ site.fax }}</li><li>{{ site.email }}</li><li>Healthlink: {{ site.healthlink }}</li></ul></div>
+   <div><h4>Pages</h4><ul>{% for n in nav %}<li><a href="{{ n.url }}">{{ n.label }}</a></li>{% endfor %}<li><a href="privacy.html">Privacy</a></li></ul></div>
+  </div>
+  <div class="legal">
+   <p>The information on this website is general in nature and is not a substitute for individual medical advice. Any surgical or invasive procedure carries risks. Please discuss your situation with your GP or specialist.</p>
+   <p>© {{ year }} {{ site.name }}</p>
+  </div>
+ </div>
+</footer>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

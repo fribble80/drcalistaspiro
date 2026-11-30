@@ -1,0 +1,6 @@
+{
+  "layout": "page.njk",
+  "key": "patients",
+  "permalink": "patients.html",
+  "showFees": true
+}

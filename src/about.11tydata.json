@@ -1,0 +1,6 @@
+{
+  "layout": "page.njk",
+  "key": "about",
+  "permalink": "about.html",
+  "sidebar": "hospitals"
+}

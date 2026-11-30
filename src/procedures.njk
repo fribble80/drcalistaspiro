@@ -1,0 +1,28 @@
+---
+layout: base.njk
+key: procedures
+permalink: procedures.html
+title: Procedures
+intro: Dr Spiro assesses and treats a range of upper gastrointestinal and general surgical conditions, using laparoscopic (keyhole) techniques where appropriate.
+---
+<section class="band"><div class="wrap">
+ <div class="grid">
+  {% for p in procedures.items %}<div class="card"><i><img src="assets/s-mark.svg" alt="" width="16" height="21"></i><div><h3>{{ p.title }}</h3><p>{{ p.summary }}</p></div></div>{% endfor %}
+ </div>
+</div></section>
+<section class="band loc"><div class="wrap split">
+ <div class="prose">
+  <h2>What to expect</h2>
+  <ol class="steps">
+   <li><b>Referral</b>A referral from your GP or specialist lets Dr Spiro review your history before you meet.</li>
+   <li><b>Consultation</b>Dr Spiro will discuss your symptoms, review any tests and talk through your options, including non-surgical ones.</li>
+   <li><b>Planning</b>If surgery or endoscopy is recommended, you will receive information about the procedure, the hospital, the risks and the expected costs.</li>
+   <li><b>Your procedure</b>Procedures are performed at {{ site.operating | join(", ") }}.</li>
+   <li><b>Follow-up</b>A follow-up appointment checks on your recovery, and a report is sent to your referring doctor.</li>
+  </ol>
+ </div>
+ <aside class="side">
+  <div class="lc"><div class="k">Operating at</div><ul>{% for h in site.operating %}<li>{{ h }}</li>{% endfor %}</ul></div>
+  <div class="ctabox"><h3>Have a referral?</h3><p>Call the rooms to book a consultation.</p><a class="btn" href="tel:{{ site.phone | replace(' ', '') }}">{{ site.phone }}</a></div>
+ </aside>
+</div></section>

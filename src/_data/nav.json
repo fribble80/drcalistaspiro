@@ -1,0 +1,7 @@
+[
+  { "label": "About", "url": "about.html", "key": "about" },
+  { "label": "Procedures", "url": "procedures.html", "key": "procedures" },
+  { "label": "For patients", "url": "patients.html", "key": "patients" },
+  { "label": "For referrers", "url": "referrers.html", "key": "referrers" },
+  { "label": "Contact", "url": "contact.html", "key": "contact" }
+]

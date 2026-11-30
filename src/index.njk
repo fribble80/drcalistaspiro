@@ -1,0 +1,64 @@
+---
+layout: base.njk
+key: home
+permalink: index.html
+---
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <div class="creds">{{ site.credentials }}</div>
+   <h1>{{ home.headline }}</h1>
+   <p class="lede">{{ home.lede }}</p>
+   <div class="ctas">
+    <a class="btn fill" href="patients.html">Make an appointment</a>
+    <a class="btn line" href="referrers.html">GP referral details</a>
+   </div>
+   <p class="note">{{ home.note }}</p>
+  </div>
+  <div class="portrait">
+   {% include "smark.njk" %}
+   <div class="ph"><img src="assets/dr-spiro-portrait.jpg" alt="{{ site.name }}" width="1000" height="1120"></div>
+   <div class="tag"><b>Consulting in</b>{% for l in site.consulting %}{{ l.town }}{% if not loop.last %} · {% endif %}{% endfor %}</div>
+  </div>
+ </div>
+</section>
+
+<section class="focus band" id="procedures">
+ <div class="wrap">
+  <div class="sechd"><h2>Clinical focus</h2><p>{{ home.focusIntro }}</p></div>
+  <div class="grid">
+   {% for p in procedures.items %}<div class="card"><i><img src="assets/s-mark.svg" alt="" width="16" height="21"></i><div><h3>{{ p.title }}</h3><p>{{ p.summary }}</p></div></div>{% endfor %}
+  </div>
+ </div>
+</section>
+
+<section class="about band" id="about">
+ <div class="wrap">
+  <figure><img src="assets/dr-spiro-theatre.jpg" alt="{{ site.name }} in theatre" width="800" height="800" loading="lazy"></figure>
+  <div>
+   <h2>About Dr Spiro</h2>
+   {% for para in home.aboutSummary %}<p>{{ para }}</p>{% endfor %}
+   <dl class="facts">
+    <div><dt>Qualifications</dt><dd>{{ site.credentials }}</dd></div>
+    <div><dt>Fellowship</dt><dd>Austin Health, Victoria</dd></div>
+    <div><dt>Memberships</dt><dd>{{ site.memberships }}</dd></div>
+   </dl>
+   <p style="margin-top:22px"><a class="btn line" href="about.html">Read full profile</a></p>
+  </div>
+ </div>
+</section>
+
+<section class="loc band" id="locations">
+ <div class="wrap">
+  <div class="sechd"><h2>Where Dr Spiro practises</h2><p>Appointments are available in {% for l in site.consulting %}{% if loop.last %}and {% endif %}{{ l.town }}{% if not loop.last %}{% if loop.revindex > 2 %}, {% else %} {% endif %}{% endif %}{% endfor %}.</p></div>
+  <div class="locs">
+   {% for l in site.consulting %}<div class="lc"><div class="k">Consulting rooms</div><h3>{{ l.town }}</h3><p>{{ l.venue }}<br>{{ l.street }}<br>{{ l.suburb }}</p></div>{% endfor %}
+  </div>
+  <div class="hosp">
+   <div class="lc"><div class="k">Operating at</div><ul>{% for h in site.operating %}<li>{{ h }}</li>{% endfor %}</ul></div>
+   <div class="lc"><div class="k">Public appointments</div><ul>{% for h in site.public %}<li>{{ h }}</li>{% endfor %}</ul></div>
+  </div>
+ </div>
+</section>
+
+{% include "referband.njk" %}

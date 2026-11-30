@@ -1,0 +1,30 @@
+---
+layout: base.njk
+---
+<section class="band"><div class="wrap split">
+ <div class="prose">
+  {% if key == "about" %}<figure style="margin:0 0 28px;border-radius:20px;overflow:hidden;max-width:420px"><img src="assets/dr-spiro-theatre.jpg" alt="{{ site.name }} in theatre" width="800" height="800"></figure>{% endif %}
+  {{ content | safe }}
+  {% if key == "referrers" %}
+  <h2>Areas of practice</h2><ul>{% for p in procedures.items %}<li>{{ p.title }}</li>{% endfor %}</ul>
+  <h2>Consulting locations</h2><ul>{% for l in site.consulting %}<li><b>{{ l.town }}:</b> {{ l.venue }}, {{ l.street }}, {{ l.suburb }}</li>{% endfor %}</ul>
+  <h2>Hospitals</h2><p>Dr Spiro operates at {{ site.operating | join(", ") }}, and holds public appointments at {{ site.public | join(", ") }}.</p>
+  {% endif %}
+  {% if showFees %}
+  <h2 id="fees">Consultation fees</h2>
+  <table class="fees"><thead><tr><th>{{ fees.heading }}</th><th class="n">Full fee</th><th class="n">Approx. out of pocket*</th></tr></thead>
+  <tbody>{% for r in fees.rows %}<tr><td>{{ r.label }}</td><td class="n">{{ r.full }}</td><td class="n">{{ r.oop }}</td></tr>{% endfor %}</tbody></table>
+  <ul class="small">{% for n in fees.notes %}<li>{% if loop.first %}*{% endif %}{{ n }}</li>{% endfor %}</ul>
+  {% endif %}
+ </div>
+ <aside class="side">
+  {% if sidebar == "hospitals" %}
+  <div class="lc"><div class="k">Operating at</div><ul>{% for h in site.operating %}<li>{{ h }}</li>{% endfor %}</ul></div>
+  <div class="lc"><div class="k">Public appointments</div><ul>{% for h in site.public %}<li>{{ h }}</li>{% endfor %}</ul></div>
+  {% endif %}
+  {% if sidebar == "referral" %}
+  <div class="lc"><div class="k">Send a referral</div><ul><li>Healthlink: <b>{{ site.healthlink }}</b></li><li>Fax: <b>{{ site.fax }}</b></li><li>Email: <b>{{ site.email }}</b></li><li>Phone: <b>{{ site.phone }}</b></li></ul></div>
+  {% endif %}
+  <div class="ctabox"><h3>Appointments</h3><p>Call the rooms, managed by Brightwell Health.</p><a class="btn" href="tel:{{ site.phone | replace(' ', '') }}">{{ site.phone }}</a></div>
+ </aside>
+</div></section>

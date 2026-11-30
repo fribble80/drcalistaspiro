@@ -1,0 +1,16 @@
+<section class="refer band" id="contact">
+ {% include "smark-white.njk" %}
+ <div class="wrap">
+  <div>
+   <h2>Referrals and appointments</h2>
+   <p>Dr Spiro welcomes referrals from GPs and specialists. Patients need a current referral to claim a Medicare rebate for specialist consultations.</p>
+   <p>Referrals can be sent by Healthlink, fax or email. For urgent referrals, please phone the rooms.</p>
+  </div>
+  <div class="contact">
+   <div class="row"><span>Phone</span><a href="tel:{{ site.phone | replace(' ', '') }}">{{ site.phone }}</a></div>
+   <div class="row"><span>Fax</span><b>{{ site.fax }}</b></div>
+   <div class="row"><span>Email</span><a href="mailto:{{ site.email }}">{{ site.email }}</a></div>
+   <div class="row"><span>Healthlink</span><b>{{ site.healthlink }}</b></div>
+  </div>
+ </div>
+</section>

@@ -1,0 +1,17 @@
+{
+  "name": "Dr Calista Spiro",
+  "role": "Upper Gastrointestinal & General Surgeon",
+  "credentials": "MBBS, MS (UGI), FRACS",
+  "phone": "02 4092 8000",
+  "fax": "02 4092 8001",
+  "email": "info@brightwellhealth.com.au",
+  "healthlink": "drcspiro",
+  "memberships": "RACS · SAGES",
+  "consulting": [
+    { "town": "Newcastle", "venue": "Brightwell Health", "street": "1/710 Hunter Street", "suburb": "Newcastle West NSW 2302" },
+    { "town": "Maitland", "venue": "Maitland Private Hospital Consulting Suites", "street": "175 Chisholm Road", "suburb": "East Maitland NSW 2323" },
+    { "town": "Forster", "venue": "Dolphin Suites, Forster Private Hospital", "street": "33 Breckenridge Street", "suburb": "Forster NSW 2428" }
+  ],
+  "operating": ["Lake Macquarie Private Hospital", "Lingard Private Hospital", "Maitland Private Hospital"],
+  "public": ["John Hunter Hospital", "Maitland Hospital", "Manning Base Hospital"]
+}
